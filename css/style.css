@@ -1,0 +1,90 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #f0f0f0;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    display: flex;
+    align-items: stretch;
+}
+
+/* Vertical "MENU HERE" trigger */
+.menu-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    background-color: #6e6e6e;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    cursor: pointer;
+    user-select: none;
+    z-index: 10;
+}
+
+/* Slide-out menu panel */
+.slide-menu {
+    width: 0;
+    overflow: hidden;
+    background-color: #6e6e6e;
+    transition: width 0.4s ease;
+}
+
+/* Expand menu on hover over the whole sidebar */
+.sidebar:hover .slide-menu {
+    width: 220px;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 40px 20px;
+    width: 220px;
+}
+
+.menu-item {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Diamond bullet using ::before */
+.menu-item::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background-color: #c8860a;
+    border: 2px solid #f5a623;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.menu-item a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    transition: color 0.2s ease;
+}
+
+.menu-item a:hover {
+    color: #f5a623;
+}
